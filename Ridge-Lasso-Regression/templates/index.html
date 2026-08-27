@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Algerian Forest Fire Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.7)),
+                url("https://images.unsplash.com/photo-1473445361085-b9a07f55608b?auto=format&fit=crop&w=2000&q=80")
+                center/cover fixed;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #d8d8d8;
+            font-size: 16px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+            color: #444;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5d5d5;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .button-container {
+            margin-top: 30px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+
+            background: #ff6b35;
+            color: white;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #e85b2b;
+            transform: translateY(-1px);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            background: #f1f8f4;
+            border: 1px solid #b8dec7;
+        }
+
+        .result-title {
+            color: #27764b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .prediction {
+            font-size: 36px;
+            font-weight: 800;
+            color: #155d36;
+        }
+
+        .unit {
+            font-size: 15px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #fff0f0;
+            border: 1px solid #f0b5b5;
+            color: #b42318;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            color: #ccc;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 800px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🔥 Forest Fire Prediction</h1>
+        <p>Algerian Forest Fire Weather Index Prediction</p>
+    </div>
+
+    <div class="card">
+
+        <div class="section-title">
+            Enter Weather & Fire Weather Conditions
+        </div>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <!-- Temperature -->
+                <div class="form-group">
+                    <label>Temperature (°C)</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="Temperature"
+                        placeholder="Example: 30"
+                        required>
+                </div>
+
+                <!-- RH -->
+                <div class="form-group">
+                    <label>Relative Humidity (%)</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="RH"
+                        placeholder="Example: 60"
+                        required>
+                </div>
+
+                <!-- Wind Speed -->
+                <div class="form-group">
+                    <label>Wind Speed (km/h)</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="Ws"
+                        placeholder="Example: 15"
+                        required>
+                </div>
+
+                <!-- Rain -->
+                <div class="form-group">
+                    <label>Rain (mm)</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="Rain"
+                        placeholder="Example: 0.5"
+                        required>
+                </div>
+
+                <!-- FFMC -->
+                <div class="form-group">
+                    <label>FFMC</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="FFMC"
+                        placeholder="Example: 80"
+                        required>
+                    <span class="hint">Fine Fuel Moisture Code</span>
+                </div>
+
+                <!-- DMC -->
+                <div class="form-group">
+                    <label>DMC</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="DMC"
+                        placeholder="Example: 15"
+                        required>
+                    <span class="hint">Duff Moisture Code</span>
+                </div>
+
+                <!-- ISI -->
+                <div class="form-group">
+                    <label>ISI</label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        name="ISI"
+                        placeholder="Example: 5"
+                        required>
+                    <span class="hint">Initial Spread Index</span>
+                </div>
+
+                <!-- Classes -->
+                <div class="form-group">
+                    <label>Fire Class</label>
+
+                    <select name="Classes" required>
+                        <option value="">Select class</option>
+                        <option value="0">Not Fire</option>
+                        <option value="1">Fire</option>
+                    </select>
+                </div>
+
+                <!-- Region -->
+                <div class="form-group">
+                    <label>Region</label>
+
+                    <select name="Region" required>
+                        <option value="">Select region</option>
+                        <option value="0">Region 0</option>
+                        <option value="1">Region 1</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="button-container">
+                <button type="submit">
+                    🔥 Predict Fire Weather Index
+                </button>
+            </div>
+
+        </form>
+
+        {% if prediction is not none %}
+
+        <div class="result">
+
+            <div class="result-title">
+                Predicted Fire Weather Index
+            </div>
+
+            <div class="prediction">
+                {{ prediction }}
+            </div>
+
+            <div class="unit">
+                FWI Score
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        Machine Learning Model • Ridge Regression • StandardScaler
+    </div>
+
+</div>
+
+</body>
+
+</html>
